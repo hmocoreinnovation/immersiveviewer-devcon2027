@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Forma Issues Inside Unreal Engine with the Model Coordination API · Hermosillo · DevCon 2027 class evidence</title>
+<meta name="description" content="A reviewer can point to a problem in a virtual walkthrough. The hard part comes later, when the coordinator has to find that same element from a screenshot.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Create Forma Issues Inside Unreal Engine with the Model Coordination API">
+<meta property="og:description" content="A reviewer can point to a problem in a virtual walkthrough. The hard part comes later, when the coordinator has to find that same element from a screenshot.">
+<meta property="og:image" content="https://immersiveviewer-devcon2027.pages.dev/media/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath fill='%23ff0' d='M8 7h5v7h6V7h5v18h-5v-7h-6v7H8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/artifakt-legend-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=daf7e540">
+<link rel="preload" href="assets/lens.js?v=72508b4a" as="script">
+<link rel="preload" href="media/lens/closed.webp" as="image">
+<link rel="preload" href="media/lens/f000.webp" as="image">
+<script src="assets/site.js?v=5b647f10" defer></script>
+<script src="assets/lens.js?v=72508b4a" defer></script>
+</head>
+<body>
+<a class="skip" href="#film">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar bar-over">
+  <div class="wrap bar-row">
+    <p class="brand"><span class="mark">HERMOSILLO</span><span class="sep" aria-hidden="true"></span><span class="event">Autodesk DevCon 2027 · Class proposal</span></p>
+    <a class="gh" href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027"><span class="gh-pre">View the code on </span>GitHub<span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main id="main">
+
+  <section class="stage" data-signature="lens" data-steps="0.3,0.62" aria-labelledby="stage-title">
+    <div class="stage-sticky">
+      <canvas class="sig" aria-hidden="true"></canvas>
+      <img class="stage-fallback" src="media/lens/fallback.jpg" alt="" aria-hidden="true" decoding="async">
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-labels" aria-hidden="true"></div>
+      <div class="wrap stage-copy">
+        <p class="eyebrow">Immersive Viewer · DevCon 2027 class evidence</p>
+        <h1 id="stage-title"><span class="w"><span>Create</span></span> <span class="w"><span>Forma</span></span> <span class="w"><span>Issues</span></span> <span class="w"><span>Inside</span></span> <span class="w"><span>Unreal</span></span> <span class="w"><span>Engine</span></span> <span class="w"><span>with</span></span> <span class="w"><span>the</span></span> <span class="w"><span>Model</span></span> <span class="w"><span>Coordination</span></span> <span class="w"><span>API</span></span></h1>
+        <p class="hook">A reviewer can point to a problem in a virtual walkthrough. The hard part comes later, when the coordinator has to find that same element from a screenshot.</p>
+        <p class="speaker">Luis Eduardo Cortés González, Hermosillo</p>
+      </div>
+      <ol class="wrap stage-captions"><li data-step="0"><span class="cap-n">01</span>A Forma issue, opened in the walkthrough. The X-ray lens cuts through the facade around its pin.</li><li data-step="1"><span class="cap-n">02</span>Fly through the lens: walls and roofs turn to glass, and the pin stays on the rooftop HVAC units.</li><li data-step="2"><span class="cap-n">03</span>Pulling back, the lens stays open on the pin. Every frame here is from the class recording in Unreal Engine.</li></ol>
+      <div class="wrap stage-ui">
+        <span class="stage-rail" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="sig-toggle" type="button" hidden><span class="lt-icon" aria-hidden="true"></span><span class="lt-label">Pause animation</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="intro">
+    <div class="wrap film reveal" id="film">
+      <p class="eyebrow">The class film</p>
+      <div class="film-frame">
+        <video controls preload="none" poster="media/poster.jpg" playsinline><source src="https://cdn.jsdelivr.net/gh/hmocoreinnovation/immersiveviewer-devcon2027@main/docs/media/film.mp4" type="video/mp4"><source src="media/film.mp4" type="video/mp4">Your browser can't play this film.</video>
+        <button class="play" type="button" hidden><span class="play-disc" aria-hidden="true"></span><span class="play-label">Play the class film</span></button>
+      </div>
+      <p class="caption">Class film, 1 min 38 s: open a Forma issue in the walkthrough, raise a new one on the element, then reopen it in Forma.</p>
+    </div>
+    <div class="wrap built-row reveal" aria-labelledby="built-h">
+      <h2 id="built-h">Built with Autodesk Platform Services</h2>
+      <ul><li><span class="api-n">01</span><strong>Authentication API (v2)</strong><span>The reviewer signs in with their own Autodesk account: authorization code with PKCE, as a desktop app</span></li><li><span class="api-n">02</span><strong>Forma Issues API</strong><span>Lists the project’s issues, their types, comments and attachments; attaches the reviewer’s view to a new issue</span></li><li><span class="api-n">03</span><strong>Model Coordination API</strong><span>Creates the issue with a 3D pushpin on the Revit element under review</span></li><li><span class="api-n">04</span><strong>Data Management API and OSS</strong><span>Stores the screenshot through a signed upload before it is attached</span></li></ul>
+      <p class="stack">Unreal Engine plugin in C++, with Unreal automation tests</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <div class="wrap toc-row"><a href="#film">Film</a><a href="#about">The class</a><a href="#teaches">What it teaches</a><a href="#flow">How it fits</a><a href="#shots">Screenshots</a><a href="#repo">Code</a><a href="#refs">References</a><a class="toc-gh" href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027">GitHub<span class="arrow" aria-hidden="true">↗</span></a></div>
+  </nav>
+  <div class="col">
+    <section aria-labelledby="about" class="reveal"><h2 id="about">About the class</h2><p class="lede">At Hermosillo, we connected our Unreal Engine walkthrough to Autodesk Forma. Reviewers can follow an existing issue into the scene through the Forma Issues API, or pick a Revit element and raise a new issue right where they stand. We’ll show how the Model Coordination API ties that pin to the published model. In our warehouse review, we reopened the issue in Forma and could see both the selected element and the view that prompted the comment.</p></section>
+    <section aria-labelledby="teaches"><h2 id="teaches" class="reveal">What the class teaches</h2><ol class="objectives">
+      <li class="objective reveal">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="objective-body">
+          <p class="objective-text">Open a Forma issue in Unreal Engine and use its pin and X-ray view to inspect the surrounding geometry.</p>
+          <p class="chip chip-code">Proven in code</p>
+          <figure class="proof reveal">
+            <figcaption><span class="proof-cap">Builds the Forma Issues API request for the project’s issues.</span><span class="proof-tools"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L404-L412"><code>CelestialAccClient.cpp</code> · lines 404-412<span class="arrow" aria-hidden="true">↗</span></a><button class="copy" type="button" aria-live="polite" hidden>Copy</button></span></figcaption>
+            <pre tabindex="0" aria-label="CelestialAccClient.cpp, lines 404 to 412"><code><span class="ln" data-line="404">FString BuildIssueListUrl(<span class="k">const</span> FString&amp; ProjectId, int32 Limit, int32 Offset, <span class="k">bool</span> bDeleted, <span class="k">const</span> FString&amp; UpdatedSince,</span><span class="ln" data-line="405">    <span class="k">const</span> FString&amp; LinkedDocumentUrn, <span class="k">const</span> FString&amp; SortBy)</span><span class="ln" data-line="406">{</span><span class="ln" data-line="407">    FString Q = FString::Printf(TEXT(<span class="s">&quot;limit=%d&amp;offset=%d&amp;filter%%5Bdeleted%%5D=%s&quot;</span>), Limit, Offset, bDeleted ? TEXT(<span class="s">&quot;true&quot;</span>) : TEXT(<span class="s">&quot;false&quot;</span>));</span><span class="ln" data-line="408">    <span class="k">if</span> (!UpdatedSince.IsEmpty()) Q += TEXT(<span class="s">&quot;&amp;filter%5BupdatedAt%5D=&quot;</span>) + Enc(UpdatedSince + TEXT(<span class="s">&quot;..&quot;</span>));</span><span class="ln" data-line="409">    <span class="k">if</span> (!LinkedDocumentUrn.IsEmpty()) Q += TEXT(<span class="s">&quot;&amp;filter%5BlinkedDocumentUrn%5D=&quot;</span>) + Enc(LinkedDocumentUrn);</span><span class="ln" data-line="410">    <span class="k">if</span> (!SortBy.IsEmpty()) Q += TEXT(<span class="s">&quot;&amp;sortBy=&quot;</span>) + Enc(SortBy);</span><span class="ln" data-line="411">    <span class="k">return</span> FString(ApiBase) + TEXT(<span class="s">&quot;/construction/issues/v1/projects/&quot;</span>) + Enc(ProjectId) + TEXT(<span class="s">&quot;/issues?&quot;</span>) + Q;</span><span class="ln" data-line="412">}</span></code></pre>
+          </figure>
+          <ul class="files" aria-label="Files that prove it">
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAutodeskAuth.cpp"><span class="file-row"><code class="file">CelestialAutodeskAuth.cpp</code><span class="meta">C++ · 759 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">Signs the reviewer in with APS Authentication v2: authorization code with PKCE, as a desktop app with no secret.</span></li>
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp"><span class="file-row"><code class="file">CelestialAccClient.cpp</code><span class="meta">C++ · 1,847 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">Reads the project's issues, types, comments and attachments through the Forma Issues API, and places each pin in Unreal coordinates.</span></li>
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssues.cpp"><span class="file-row"><code class="file">CelestialIssues.cpp</code><span class="meta">C++ · 2,453 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">The in-walkthrough issue view: flies to the pin and opens the X-ray lens through roofs and slabs around it.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li class="objective reveal">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="objective-body">
+          <p class="objective-text">Create a Forma issue in Unreal Engine and use the Model Coordination API to pin it to the element under review.</p>
+          <p class="chip chip-code">Proven in code</p>
+          <figure class="proof reveal">
+            <figcaption><span class="proof-cap">The new issue’s view and its 3D pushpin on the Revit element.</span><span class="proof-tools"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L671-L687"><code>CelestialAccClient.cpp</code> · lines 671-687<span class="arrow" aria-hidden="true">↗</span></a><button class="copy" type="button" aria-live="polite" hidden>Copy</button></span></figcaption>
+            <pre tabindex="0" aria-label="CelestialAccClient.cpp, lines 671 to 687"><code><span class="ln" data-line="671">I-&gt;SetStringField(TEXT(<span class="s">&quot;documentVersionUrn&quot;</span>), B.DocumentVersionUrn);</span><span class="ln" data-line="672">I-&gt;SetStringField(TEXT(<span class="s">&quot;viewableName&quot;</span>), B.ViewableName);</span><span class="ln" data-line="673"><span class="k">const</span> TSharedRef&lt;FJsonObject&gt; Ctx = MakeShared&lt;FJsonObject&gt;();</span><span class="ln" data-line="674">Ctx-&gt;SetStringField(TEXT(<span class="s">&quot;urn&quot;</span>), B.DocumentVersionUrn);</span><span class="ln" data-line="675">Ctx-&gt;SetStringField(TEXT(<span class="s">&quot;viewableName&quot;</span>), B.ViewableName);</span><span class="ln" data-line="676">I-&gt;SetArrayField(TEXT(<span class="s">&quot;viewContext&quot;</span>), { MakeShared&lt;FJsonValueObject&gt;(Ctx) });</span><span class="ln" data-line="677"><span class="k">const</span> TSharedRef&lt;FJsonObject&gt; Pin = MakeShared&lt;FJsonObject&gt;();</span><span class="ln" data-line="678">Pin-&gt;SetStringField(TEXT(<span class="s">&quot;type&quot;</span>), TEXT(<span class="s">&quot;TwoDVectorPushpin&quot;</span>));</span><span class="ln" data-line="679"><span class="k">const</span> TSharedRef&lt;FJsonObject&gt; Loc = MakeShared&lt;FJsonObject&gt;();</span><span class="ln" data-line="680">Loc-&gt;SetNumberField(TEXT(<span class="s">&quot;x&quot;</span>), B.PinFt.X);</span><span class="ln" data-line="681">Loc-&gt;SetNumberField(TEXT(<span class="s">&quot;y&quot;</span>), B.PinFt.Y);</span><span class="ln" data-line="682">Loc-&gt;SetNumberField(TEXT(<span class="s">&quot;z&quot;</span>), B.PinFt.Z);</span><span class="ln" data-line="683">Pin-&gt;SetObjectField(TEXT(<span class="s">&quot;location&quot;</span>), Loc);</span><span class="ln" data-line="684"><span class="k">if</span> (B.ObjectId &gt;= <span class="n">0</span>) Pin-&gt;SetNumberField(TEXT(<span class="s">&quot;objectId&quot;</span>), B.ObjectId);</span><span class="ln" data-line="685"><span class="k">if</span> (!B.ExternalId.IsEmpty()) Pin-&gt;SetStringField(TEXT(<span class="s">&quot;externalId&quot;</span>), B.ExternalId);</span><span class="ln" data-line="686">I-&gt;SetObjectField(TEXT(<span class="s">&quot;pushpin&quot;</span>), Pin);</span><span class="ln" data-line="687"><span class="k">return</span> CompactJson(TArray&lt;TSharedPtr&lt;FJsonValue&gt;&gt;{ MakeShared&lt;FJsonValueObject&gt;(I) });</span></code></pre>
+          </figure>
+          <ul class="files" aria-label="Files that prove it">
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp"><span class="file-row"><code class="file">CelestialIssueCreate.cpp</code><span class="meta">C++ · 1,533 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">The new-issue flow: finds the element's model set (Model Coordination API), uploads the reviewer's view (Data Management + OSS signed upload) and attaches it to the issue.</span></li>
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp"><span class="file-row"><code class="file">CelestialAccClient.cpp</code><span class="meta">C++ · 1,847 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">Builds the Model Coordination issue with its pushpin on the selected Revit element.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li class="objective reveal">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="objective-body">
+          <p class="objective-text">Open the new issue in Forma and check its pin and screenshot against the view where the reviewer created it.</p>
+          <p class="chip chip-film">Shown in the film</p>
+          <p class="note">The film reopens issue #26 in Forma and shows the pin on the roof element and the attached view next to the same spot in the walkthrough.</p>
+        </div>
+      </li>
+    </ol></section>
+    <section aria-labelledby="flow"><h2 id="flow" class="reveal">How it fits together</h2><ol class="flow reveal"><li class="step s0"><strong>Unreal Engine</strong><span>The walkthrough, with this C++ plugin</span></li><li class="step s1"><strong>APS Authentication</strong><span>OAuth 2.0 with PKCE, desktop app</span></li><li class="step s2"><strong>Forma Issues API</strong><span>Read issues; attach the reviewer's view</span></li><li class="step s3"><strong>Model Coordination API</strong><span>Pin the issue to the Revit element</span></li><li class="step s4"><strong>Autodesk Forma</strong><span>The project's issues, pinned</span></li></ol></section>
+    <section aria-labelledby="shots"><h2 id="shots" class="reveal">Screenshots</h2>
+      <figure class="shot reveal"><div class="shot-frame"><img src="media/issue-pins.jpg" alt="A warehouse interior in Unreal Engine with yellow electrical conduits and panels, and Forma issue pins #5, #11 and #24 floating over the elements they belong to." width="1380" height="866" loading="lazy" decoding="async"></div><figcaption><span class="fig">Fig. 1</span>Forma issues, pinned to the elements they were raised on.</figcaption></figure>
+      <figure class="shot reveal"><div class="shot-frame"><img src="media/aps-both-ways.jpg" alt="Diagram from the class film: Unreal Engine creates issues through the Model Coordination API and the Issues API with OSS, and reads them back through the Issues API and Model Derivative, from Autodesk Forma." width="1920" height="1080" loading="lazy" decoding="async"></div><figcaption><span class="fig">Fig. 2</span>The APS calls, both ways: create from the walkthrough, read back from Forma.</figcaption></figure>
+    </section>
+    <section aria-labelledby="repo" class="reveal"><h2 id="repo">What's in this repository</h2>
+      <table class="folders"><thead><tr><th scope="col">Path</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/tree/main/Plugins/CelestialDateBridge"><code>Plugins/CelestialDateBridge</code></a></td><td>The Unreal Engine plugin (C++). Only the files behind Autodesk sign-in, the ACC client, the issue view and issue creation are included.</td></tr><tr><td><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/tree/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/Tests"><code>Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/Tests</code></a></td><td>Unreal automation tests for the sign-in rules (PKCE, redirect checks, token storage).</td></tr></tbody></table>
+      <p class="fine">This repository is evidence for a class proposal, not a product. It holds a curated selection of the real source files behind the class. Identifiers are read from environment variables such as <code>ACC_PROJECT_ID</code> or replaced with placeholders, and credentials are read from the environment.</p>
+    </section>
+    <section aria-labelledby="refs"><h2 id="refs" class="reveal">References</h2><ol class="refs"><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/oauth/v2/tutorials/get-3-legged-token-pkce/">Get a 3-legged token with Authorization Code grant (PKCE)&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">IETF</span><a href="https://www.rfc-editor.org/rfc/rfc7636">RFC 7636: Proof Key for Code Exchange (PKCE)&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/acc/v1/overview/field-guide/issues/">ACC Issues API field guide&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/acc/v1/reference/http/issues-issues-GET/">ACC Issues API: GET issues&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/acc/v1/reference/http/issues-attachments-POST/">ACC Issues API: POST attachments&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/bim360/v1/overview/field-guide/model-coordination/">Model Coordination API field guide&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Autodesk Platform Services</span><a href="https://aps.autodesk.com/en/docs/data/v2/tutorials/upload-file/">Data Management API: upload a file (signed S3 upload)&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li><li class="reveal"><span class="ref-src">Epic Games</span><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/http-requests-in-unreal-engine">HTTP requests in Unreal Engine&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></li></ol></section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="related" aria-labelledby="rel-h"><h2 id="rel-h">More from Hermosillo at DevCon 2027</h2><ul><li><a class="rel-title" href="https://formasequence-devcon2027.pages.dev">Forma Sequence: Build Your Construction Sequence in Revit. Play It Back with APS.&nbsp;<span class="arrow" aria-hidden="true">→</span></a><a class="rel-code" href="https://github.com/hmocoreinnovation/formasequence-devcon2027">Code on GitHub</a></li><li><a class="rel-title" href="https://formaspatialgraph-devcon2027.pages.dev">Forma Spatial Graph: Spot Red Flags in Autodesk Forma with 2D and 3D Activity Embeddings&nbsp;<span class="arrow" aria-hidden="true">→</span></a><a class="rel-code" href="https://github.com/hmocoreinnovation/formasptialgraph-devcon2027">Code on GitHub</a></li></ul></nav>
+    <div class="foot-row"><p>Shared as evidence for an Autodesk DevCon 2027 class proposal. © Hermosillo. No license is granted.</p><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027">hmocoreinnovation/immersiveviewer-devcon2027</a></div>
+  </div>
+</footer>
+</body>
+</html>
