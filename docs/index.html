@@ -70,12 +70,27 @@
     <div class="wrap toc-row"><a href="#film">Film</a><a href="#about">The class</a><a href="#teaches">What it teaches</a><a href="#flow">How it fits</a><a href="#shots">Screenshots</a><a href="#repo">Code</a><a href="#refs">References</a><a class="toc-gh" href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027">GitHub<span class="arrow" aria-hidden="true">↗</span></a></div>
   </nav>
   <div class="col">
-    <section aria-labelledby="about" class="reveal"><h2 id="about">About the class</h2><p class="lede">At Hermosillo, we connected our Unreal Engine walkthrough to Autodesk Forma. Reviewers can follow an existing issue into the scene through the Forma Issues API, or pick a Revit element and raise a new issue right where they stand. We’ll show how the Model Coordination API ties that pin to the published model. In our warehouse review, we reopened the issue in Forma and could see both the selected element and the view that prompted the comment.</p></section>
+    <section aria-labelledby="about" class="reveal"><h2 id="about">About the class</h2><p class="lede">At Hermosillo, we used AI-assisted coding to connect our Unreal Engine walkthrough to Autodesk Forma. Reviewers can follow an existing issue into the scene through the Forma Issues API, or pick a Revit element and raise a new issue right where they stand. We’ll show how the Model Coordination API ties that pin to the published model. In our warehouse review, we reopened the issue in Forma and could see both the selected element and the view that prompted the comment.</p></section>
     <section aria-labelledby="teaches"><h2 id="teaches" class="reveal">What the class teaches</h2><ol class="objectives">
       <li class="objective reveal">
         <span class="num" aria-hidden="true">01</span>
         <div class="objective-body">
-          <p class="objective-text">Open a Forma issue in Unreal Engine and use its pin and X-ray view to inspect the surrounding geometry.</p>
+          <p class="objective-text">Explain why issue pins only line up when the walkthrough and Forma use the same published Revit model.</p>
+          <p class="chip chip-code">Proven in code</p>
+          <figure class="proof reveal">
+            <figcaption><span class="proof-cap">A pin is placed only when its model matches a published file the walkthrough was built from.</span><span class="proof-tools"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L901-L915"><code>CelestialAccClient.cpp</code> · lines 901-915<span class="arrow" aria-hidden="true">↗</span></a><button class="copy" type="button" aria-live="polite" hidden>Copy</button></span></figcaption>
+            <pre tabindex="0" aria-label="CelestialAccClient.cpp, lines 901 to 915"><code><span class="ln" data-line="901"><span class="k">static</span> TSharedPtr&lt;FJsonValue&gt; PlacePin(<span class="k">const</span> TSharedPtr&lt;FJsonObject&gt;&amp; Pin, <span class="k">const</span> TSharedPtr&lt;FJsonValue&gt;&amp; PositionV, <span class="k">const</span> TSharedPtr&lt;FJsonValue&gt;&amp; Viewport,</span><span class="ln" data-line="902">    <span class="k">const</span> TSharedPtr&lt;FJsonValue&gt;&amp; GlobalOffset, <span class="k">const</span> FConfig* Place)</span><span class="ln" data-line="903">{</span><span class="ln" data-line="904">    <span class="k">const</span> FString Urn = JStr(Pin, TEXT(<span class="s">&quot;urn&quot;</span>));</span><span class="ln" data-line="905">    <span class="k">bool</span> b3D = <span class="k">true</span>;</span><span class="ln" data-line="906">    <span class="k">const</span> <span class="k">bool</span> bHas3D = JIsBool(Pin, TEXT(<span class="s">&quot;is3D&quot;</span>), b3D);</span><span class="ln" data-line="907">    FVector P;</span><span class="ln" data-line="908">    <span class="k">if</span> (!Place || Urn.IsEmpty() || (bHas3D &amp;&amp; !b3D) || !VecOf(PositionV, P)) <span class="k">return</span> Null();</span><span class="ln" data-line="909">    <span class="k">const</span> FPlaceModel* Model = nullptr;</span><span class="ln" data-line="910">    <span class="k">const</span> FPlaceFile* File = Place-&gt;FindFile(Urn, &amp;Model);</span><span class="ln" data-line="911">    <span class="k">if</span> (!File || !Model) <span class="k">return</span> Null();</span><span class="ln" data-line="912">    FVector G = FVector::ZeroVector;</span><span class="ln" data-line="913">    <span class="k">if</span> (!VecOf(GlobalOffset, G)) G = FVector::ZeroVector;</span><span class="ln" data-line="914">    <span class="k">auto</span> ToUe = [&amp;](<span class="k">const</span> FVector&amp; X) { <span class="k">return</span> InternalFtToUe(X + G, File-&gt;OriginFt); };</span><span class="ln" data-line="915">    <span class="k">const</span> FVector Position = ToUe(P);</span></code></pre>
+          </figure>
+          <ul class="files" aria-label="Files that prove it">
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp"><span class="file-row"><code class="file">CelestialAccClient.cpp</code><span class="meta">C++ · 1,847 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">Reads the project's issues, types, comments and attachments through the Forma Issues API, and places each pin in Unreal coordinates.</span></li>
+            <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp"><span class="file-row"><code class="file">CelestialIssueCreate.cpp</code><span class="meta">C++ · 1,533 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">The new-issue flow: finds the element's model set (Model Coordination API), uploads the reviewer's view (Data Management + OSS signed upload) and attaches it to the issue.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li class="objective reveal">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="objective-body">
+          <p class="objective-text">Run coordination meetings in a rendered Unreal Engine walkthrough, opening each Forma issue where it sits in the model.</p>
           <p class="chip chip-code">Proven in code</p>
           <figure class="proof reveal">
             <figcaption><span class="proof-cap">Builds the Forma Issues API request for the project’s issues.</span><span class="proof-tools"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L404-L412"><code>CelestialAccClient.cpp</code> · lines 404-412<span class="arrow" aria-hidden="true">↗</span></a><button class="copy" type="button" aria-live="polite" hidden>Copy</button></span></figcaption>
@@ -89,9 +104,9 @@
         </div>
       </li>
       <li class="objective reveal">
-        <span class="num" aria-hidden="true">02</span>
+        <span class="num" aria-hidden="true">03</span>
         <div class="objective-body">
-          <p class="objective-text">Create a Forma issue in Unreal Engine and use the Model Coordination API to pin it to the element under review.</p>
+          <p class="objective-text">Create a Forma issue from the walkthrough with the Issues and Model Coordination APIs, including its pin and screenshot.</p>
           <p class="chip chip-code">Proven in code</p>
           <figure class="proof reveal">
             <figcaption><span class="proof-cap">The new issue’s view and its 3D pushpin on the Revit element.</span><span class="proof-tools"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L671-L687"><code>CelestialAccClient.cpp</code> · lines 671-687<span class="arrow" aria-hidden="true">↗</span></a><button class="copy" type="button" aria-live="polite" hidden>Copy</button></span></figcaption>
@@ -101,14 +116,6 @@
             <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp"><span class="file-row"><code class="file">CelestialIssueCreate.cpp</code><span class="meta">C++ · 1,533 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">The new-issue flow: finds the element's model set (Model Coordination API), uploads the reviewer's view (Data Management + OSS signed upload) and attaches it to the issue.</span></li>
             <li class="reveal"><a href="https://github.com/hmocoreinnovation/immersiveviewer-devcon2027/blob/main/Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp"><span class="file-row"><code class="file">CelestialAccClient.cpp</code><span class="meta">C++ · 1,847 lines</span><span class="arrow" aria-hidden="true">↗</span></span><span class="dir">Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/</span></a><span class="why">Builds the Model Coordination issue with its pushpin on the selected Revit element.</span></li>
           </ul>
-        </div>
-      </li>
-      <li class="objective reveal">
-        <span class="num" aria-hidden="true">03</span>
-        <div class="objective-body">
-          <p class="objective-text">Open the new issue in Forma and check its pin and screenshot against the view where the reviewer created it.</p>
-          <p class="chip chip-film">Shown in the film</p>
-          <p class="note">The film reopens issue #26 in Forma and shows the pin on the roof element and the attached view next to the same spot in the walkthrough.</p>
         </div>
       </li>
     </ol></section>

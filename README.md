@@ -13,7 +13,7 @@
 
 <table align="center"><tr>
 <td align="center" width="20%"><h3>3</h3><sub>LEARNING&nbsp;OBJECTIVES</sub></td>
-<td align="center" width="20%"><h3>2</h3><sub>PROVEN&nbsp;IN&nbsp;CODE</sub></td>
+<td align="center" width="20%"><h3>3</h3><sub>PROVEN&nbsp;IN&nbsp;CODE</sub></td>
 <td align="center" width="20%"><h3>10</h3><sub>SOURCE&nbsp;FILES</sub></td>
 <td align="center" width="20%"><h3>8,035</h3><sub>LINES&nbsp;OF&nbsp;CODE</sub></td>
 <td align="center" width="20%"><h3>4</h3><sub>APS&nbsp;SERVICES</sub></td>
@@ -21,7 +21,7 @@
 
 ## Overview
 
-At Hermosillo, we connected our Unreal Engine walkthrough to Autodesk Forma. Reviewers can follow an existing issue into the scene through the Forma Issues API, or pick a Revit element and raise a new issue right where they stand. We’ll show how the Model Coordination API ties that pin to the published model. In our warehouse review, we reopened the issue in Forma and could see both the selected element and the view that prompted the comment.
+At Hermosillo, we used AI-assisted coding to connect our Unreal Engine walkthrough to Autodesk Forma. Reviewers can follow an existing issue into the scene through the Forma Issues API, or pick a Revit element and raise a new issue right where they stand. We’ll show how the Model Coordination API ties that pin to the published model. In our warehouse review, we reopened the issue in Forma and could see both the selected element and the view that prompted the comment.
 
 - **Speaker:** Luis Eduardo Cortés González, Hermosillo
 - **Event:** Autodesk DevCon 2027, class proposal
@@ -45,11 +45,36 @@ At Hermosillo, we connected our Unreal Engine walkthrough to Autodesk Forma. Rev
 
 | # | Learning objective | Evidence |
 | :-: | --- | --- |
-| 1 | Open a Forma issue in Unreal Engine and use its pin and X-ray view to inspect the surrounding geometry. | <img src="docs/media/readme/pill-code.png" alt="Proven in code" height="20"><br>[`CelestialAutodeskAuth.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAutodeskAuth.cpp) · [`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) · [`CelestialIssues.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssues.cpp) |
-| 2 | Create a Forma issue in Unreal Engine and use the Model Coordination API to pin it to the element under review. | <img src="docs/media/readme/pill-code.png" alt="Proven in code" height="20"><br>[`CelestialIssueCreate.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp) · [`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) |
-| 3 | Open the new issue in Forma and check its pin and screenshot against the view where the reviewer created it. | <img src="docs/media/readme/pill-film.png" alt="Shown in the class film" height="20"><br>In the film, not in code |
+| 1 | Explain why issue pins only line up when the walkthrough and Forma use the same published Revit model. | <img src="docs/media/readme/pill-code.png" alt="Proven in code" height="20"><br>[`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) · [`CelestialIssueCreate.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp) |
+| 2 | Run coordination meetings in a rendered Unreal Engine walkthrough, opening each Forma issue where it sits in the model. | <img src="docs/media/readme/pill-code.png" alt="Proven in code" height="20"><br>[`CelestialAutodeskAuth.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAutodeskAuth.cpp) · [`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) · [`CelestialIssues.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssues.cpp) |
+| 3 | Create a Forma issue from the walkthrough with the Issues and Model Coordination APIs, including its pin and screenshot. | <img src="docs/media/readme/pill-code.png" alt="Proven in code" height="20"><br>[`CelestialIssueCreate.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp) · [`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) |
 
 Key code, from the files above:
+
+<details>
+<summary><b>A pin is placed only when its model matches a published file the walkthrough was built from.</b> <code>CelestialAccClient.cpp</code>, lines 901-915</summary>
+
+```cpp
+static TSharedPtr<FJsonValue> PlacePin(const TSharedPtr<FJsonObject>& Pin, const TSharedPtr<FJsonValue>& PositionV, const TSharedPtr<FJsonValue>& Viewport,
+    const TSharedPtr<FJsonValue>& GlobalOffset, const FConfig* Place)
+{
+    const FString Urn = JStr(Pin, TEXT("urn"));
+    bool b3D = true;
+    const bool bHas3D = JIsBool(Pin, TEXT("is3D"), b3D);
+    FVector P;
+    if (!Place || Urn.IsEmpty() || (bHas3D && !b3D) || !VecOf(PositionV, P)) return Null();
+    const FPlaceModel* Model = nullptr;
+    const FPlaceFile* File = Place->FindFile(Urn, &Model);
+    if (!File || !Model) return Null();
+    FVector G = FVector::ZeroVector;
+    if (!VecOf(GlobalOffset, G)) G = FVector::ZeroVector;
+    auto ToUe = [&](const FVector& X) { return InternalFtToUe(X + G, File->OriginFt); };
+    const FVector Position = ToUe(P);
+```
+
+[View lines 901-915 on GitHub](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp#L901-L915)
+
+</details>
 
 <details>
 <summary><b>Builds the Forma Issues API request for the project’s issues.</b> <code>CelestialAccClient.cpp</code>, lines 404-412</summary>
@@ -149,10 +174,10 @@ Plugins/
 
 | File | Language | Lines | Role |
 | --- | --- | --: | --- |
-| [`CelestialAutodeskAuth.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAutodeskAuth.cpp) | C++ | 759 | Signs the reviewer in with APS Authentication v2: authorization code with PKCE, as a desktop app with no secret. |
 | [`CelestialAccClient.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAccClient.cpp) | C++ | 1,847 | Reads the project's issues, types, comments and attachments through the Forma Issues API, and places each pin in Unreal coordinates. |
-| [`CelestialIssues.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssues.cpp) | C++ | 2,453 | The in-walkthrough issue view: flies to the pin and opens the X-ray lens through roofs and slabs around it. |
 | [`CelestialIssueCreate.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssueCreate.cpp) | C++ | 1,533 | The new-issue flow: finds the element's model set (Model Coordination API), uploads the reviewer's view (Data Management + OSS signed upload) and attaches it to the issue. |
+| [`CelestialAutodeskAuth.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialAutodeskAuth.cpp) | C++ | 759 | Signs the reviewer in with APS Authentication v2: authorization code with PKCE, as a desktop app with no secret. |
+| [`CelestialIssues.cpp`](Plugins/CelestialDateBridge/Source/CelestialDateBridge/Private/CelestialIssues.cpp) | C++ | 2,453 | The in-walkthrough issue view: flies to the pin and opens the X-ray lens through roofs and slabs around it. |
 
 <div align="right"><sub><a href="#readme-top">Back to top</a></sub></div>
 
